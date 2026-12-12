@@ -4,6 +4,7 @@ import profilePicture from "../assets/profilepicture.jpeg";
 import tbgLogo from "../assets/tbg.jpg";
 import thriventLogo from "../assets/thrivent.jpeg";
 import umnSeal from "../assets/umn.jpeg";
+import uiucLogo from "../assets/uiuc.svg";
 import githubIcon from "../assets/github-mark-white.svg";
 import linkedinIcon from "../assets/linkedin.svg";
 
@@ -70,8 +71,10 @@ function About() {
           As a Software Engineer, I strive daily to build software that
           meaningfully improves the lives of users. My education at the
           University of Minnesota, Twin Cities equipped me with the skills to
-          solve real-world problems effectively — spanning full-stack
-          development to graduate-level algorithms. Through my internship at
+          solve real-world problems effectively, spanning full-stack
+          development to graduate-level algorithms. In Spring 2027, I start
+          the Master of Computer Science program at the University of
+          Illinois Urbana-Champaign. Through my internship at
           Thrivent Financial and my current role at The Bernard Group, I've been
           pushed to challenge assumptions, grow professionally, and continuously
           work toward being the best engineer I can be. I'm especially
@@ -184,6 +187,32 @@ function About() {
         <h2 className="text-xl font-bold primary-text uppercase tracking-tight">
           Education
         </h2>
+        <div className="flex gap-4">
+          <img
+            src={uiucLogo}
+            alt="University of Illinois Urbana-Champaign logo"
+            className="w-12 h-12 rounded-xl object-cover shrink-0 md:block hidden"
+            loading="lazy"
+          />
+          <div className="flex justify-between w-full md:flex-row flex-col gap-1">
+            <div className="text-left">
+              <h3 className="text-base font-semibold text-white">
+                University of Illinois Urbana-Champaign
+              </h3>
+              <p className="text-sm text-white/60 mt-0.5">
+                Master of Computer Science
+              </p>
+              <p className="text-xs text-white/40 mt-0.5">
+                Champaign, Illinois
+              </p>
+            </div>
+            <div className="md:text-right text-left mt-1 md:mt-0">
+              <p className="text-sm font-semibold primary-text">
+                January 2027 - December 2028 (expected)
+              </p>
+            </div>
+          </div>
+        </div>
         <div className="flex gap-4">
           <img
             src={umnSeal}

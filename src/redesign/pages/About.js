@@ -158,7 +158,8 @@ export default function About() {
                 My education at the University of Minnesota, Twin Cities equipped me with the skills to solve real-world problems
                 effectively, spanning full-stack development to graduate-level algorithms. Through my internship at Thrivent Financial
                 and my current role at The Bernard Group, I've been pushed to challenge assumptions, grow professionally, and
-                continuously work toward being the best engineer I can be.
+                continuously work toward being the best engineer I can be. In Spring 2027, I start the Master of Computer Science
+                program at the University of Illinois Urbana-Champaign.
               </span>{" "}
               I'm especially interested in cloud infrastructure, event-driven architecture, and AI-native development workflows.
             </p>
@@ -216,6 +217,17 @@ export default function About() {
           <Reveal className="sec-head">
             <h2 className="t-h2" id="ed"><Scramble text="Education" /></h2>
             <Rule at="72%" />
+          </Reveal>
+          <Reveal className="panel edu">
+            <div className="edu-id">
+              <SignalImage src="uiuc.svg" label="University of Illinois Urbana-Champaign logo" cell={2} contrast={1.3} />
+              <div>
+                <h3 className="t-h3" style={{ marginBottom: 10 }}>University of Illinois Urbana-Champaign</h3>
+                <p>Master of Computer Science</p>
+                <p className="t-meta" style={{ marginTop: 8 }}>Champaign, Illinois / January 2027 - December 2028</p>
+              </div>
+            </div>
+            <div className="edu-gpa"><span className="big">2028</span><span className="t-meta">Expected<br />graduation</span></div>
           </Reveal>
           <Reveal className="panel edu">
             <div className="edu-id">

@@ -7,24 +7,28 @@
         "title": "Software Engineer",
         "period": "September 2026 - Present",
         "responsibilities": [
-          "Leading B2B client-facing experience initiatives and collaborating with the internal integrations team.",
-          "Maintaining an OpenID Connect (OIDC) authorization service with JWT roles and site-level multi-tenancy."
+          "Built a Model Context Protocol (MCP) gateway where each product publishes its tools. It checks the user's token and the acting agent's token, then exposes only the tools that user is granted, with Zod-validated inputs and agent-facing error messages that guide multi-step workflows. About 20 tools run on the pilot site.",
+          "Built an in-app AI assistant on AWS Bedrock (Claude Haiku) with per-user usage limits and custom hooks that render interactive React components, such as file lists with actions, inside the chat. Currently in preview.",
+          "Built the shared OAuth 2.0/OIDC platform on Amazon Cognito that gives one login across TBG Connect, TBG Concourse, and other internal and client apps, with per-app role policies, tenant-scoped admins, passkeys, TOTP, WAF controls, and a shared npm package for JWT verification.",
+          "Added machine-to-machine OAuth resource servers used by external product information management (PIM) partners and MCP clients, with Dynamic Client Registration and WAF rate-limit exceptions for cloud agent providers that share IP addresses.",
+          "Built an inbound email platform on Amazon SES and EventBridge with signature validation, plus a parser that turns an installation partner's status emails into install records in our system."
         ]
       },
       {
         "title": "Associate Software Engineer",
         "period": "June 2025 - September 2026",
         "responsibilities": [
-          "Deployed a full-stack client project management portal with unified file exchange via AWS S3, custom notification pipeline for onboarding and in-app events, and bi-directional integrations to our production ERP system.",
-          "Engineered a real-time job batching queue using WebSockets Secure and Node.js, reducing planned production man-hours by 30% through concurrent scheduling of complex multi-step jobs.",
-          "Led an intern group through a collaborative full-stack project with project design, code reviews, and orchestrating communications between Human Resources, Media Production, and Data Analytics teams.",
-          "Designed and deployed an AWS ALB-based Transport Layer Security (TLS) termination solution bridging cloud and on-premises infrastructure, eliminating manual Secure Sockets Layer (SSL) certificate provisioning for 12+ operators.",
-          "Built an event-driven Intelligent Document Processing (IDP) pipeline with AWS Bedrock for extracting contextual and financial data from project estimates for in-app real-time processing updates.",
-          "Unified three disparate file sources into a single source-of-truth microservice with standardized event stream, bi-directional integrations, and file deduplication and file batching to eliminate manual file management for downstream automation teams."
+          "Unified three file sources into one event-driven service across the order-intake system, the ERP, and an on-prem file server. It moves 2,200+ order files per week, follows chained reorders that share a source file, and saves production up to 6 hours per day.",
+          "Built a support dashboard behind Google SSO that tracks each file's events, retries, and integration errors. Its CloudWatch logs, alarms, and uptime backend became the base of the team's shared service monitor.",
+          "Shipped TBG Connect, a client project portal with S3 file exchange, an onboarding and notification event pipeline, and two-way sync with the production ERP.",
+          "Built an event-driven document processing pipeline on AWS Bedrock that extracts financial data from project estimates.",
+          "Cut planned labor hours 30% with a Node.js WebSocket queue that schedules complex multi-step jobs concurrently.",
+          "Moved TLS termination to an AWS Application Load Balancer, ending manual SSL certificate setup for 12+ operators.",
+          "Led an intern team through a full-stack project, running design and code reviews and coordinating with Human Resources, the Design Team, and Data Analytics."
         ]
       },
       {
-        "title": "Intern, Software Engineer",
+        "title": "Software Engineer Intern",
         "period": "May 2024 - August 2024",
         "responsibilities": [
           "Developed a QR code generation microservice embedded in production work tickets, reaching 1,000+ daily invocations and eliminating printed engineering packets company-wide.",
@@ -52,11 +56,11 @@
     "image": "thrivent.jpeg",
     "positions": [
       {
-        "title": "Intern, Java Developer",
+        "title": "Java Developer Intern",
         "period": "May 2023 - September 2023",
         "responsibilities": [
-          "Optimized QA automation pipeline by 80% through development of a JavaScript web-scraping harness for regression testing against internal portals.",
-          "Built an automated triage system processing 17,000+ daily events, routing alerts using natural language processing to reduce manual review workload."
+          "Cut QA regression runtime 80% with a JavaScript web-scraping test harness for internal portals.",
+          "Built an NLP triage system that sorts 17,000+ events per day and routes alerts, so fewer need manual review."
         ]
       }
     ]
