@@ -32,7 +32,7 @@
         "title": "Software Engineer Intern",
         "period": "May 2024 - August 2024",
         "responsibilities": [
-          "Cut Braintree transaction fees 0.2 to 0.5% by sending Level 2 purchasing card data from Java Spring Boot.",
+          "Cut Braintree fees 0.2 to 0.5% with Level 2 purchasing card data and added PayPal checkout in Spring Boot.",
           "Replaced printed engineering packets company-wide with a QR code microservice serving 1,000+ requests/day."
         ]
       }
