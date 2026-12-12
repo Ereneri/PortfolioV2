@@ -1,7 +1,7 @@
 import { B8, REDUCE, make, tween } from "./env";
 
 // Veil: a full-screen canvas that covers / uncovers the page in Bayer order, travelling
-// diagonally. Used for route changes and the theme switch.
+// diagonally. Used for the theme switch.
 const CELL = 18;
 let canvas = null;
 

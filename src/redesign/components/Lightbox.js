@@ -1,14 +1,12 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { animate } from "motion/react";
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
-import { EASE, REDUCE, asset } from "../lib/env";
+import { asset } from "../lib/env";
 
 // Full-colour viewer for project screenshots. Modal: everything behind it is inert,
 // Tab is trapped, Escape closes, arrows page, focus returns to the thumbnail.
 export default function Lightbox({ images, index, onIndex, onClose }) {
   const box = useRef(null);
-  const img = useRef(null);
   const closeBtn = useRef(null);
   const open = index !== null;
   const item = open ? images[index] : null;
@@ -48,15 +46,6 @@ export default function Lightbox({ images, index, onIndex, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, index, images.length, onClose, onIndex]);
 
-  useEffect(() => {
-    if (!open || REDUCE || !img.current) return;
-    animate(
-      img.current,
-      { opacity: [0, 1], clipPath: ["polygon(0% 0%, 7% 0%, 0% 100%, 0% 100%)", "polygon(0% 0%, 107% 0%, 100% 100%, 0% 100%)"] },
-      { duration: 0.6, ease: EASE },
-    );
-  }, [open, index]);
-
   // portalled next to <main> (inside .rd) so making the page inert doesn't disable the viewer
   const host = document.querySelector(".rd") || document.body;
   return createPortal(
@@ -84,7 +73,7 @@ export default function Lightbox({ images, index, onIndex, onClose }) {
         </div>
       </div>
       <div className="lb-stage">
-        {item && <img ref={img} src={asset(item.url)} alt={item.caption || "Project screenshot"} />}
+        {item && <img src={asset(item.url)} alt={item.caption || "Project screenshot"} />}
       </div>
     </div>,
     host,

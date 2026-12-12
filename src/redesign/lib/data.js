@@ -8,13 +8,11 @@ export { projects, workExperience };
 
 export const findProject = (id) => projects.find((p) => p.id === id);
 
-// Card / preview art: the project's `cover` (falls back to its square icon), with the
-// tone settings the inverted Kafka line art needs.
+// Card / preview art: the project's `cover` (falls back to its square icon). Inverted
+// covers are the Kafka line art.
 export function coverProps(p) {
   const c = p.cover || { src: p.image };
-  return c.invert
-    ? { src: c.src, focus: c.focus, invert: true, pool: "min", contrast: 1.6, bright: 0.12 }
-    : { src: c.src, focus: c.focus, contrast: 1.25 };
+  return { src: c.src, focus: c.focus, invert: !!c.invert };
 }
 
 // Split long copy into short paragraphs (three sentences each).
