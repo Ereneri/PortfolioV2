@@ -8,6 +8,7 @@
         "period": "September 2026 - Present",
         "responsibilities": [
           "Built the Model Context Protocol (MCP) gateway that lets AI agents act for users. It checks the user's token and the agent's actor token, then exposes only that user's tools out of 20 Zod-validated tools.",
+          "Built multi-agent loops in Google Antigravity that plan, code, review, and test changes across a mix of models.",
           "Launched an AI assistant preview on AWS Bedrock with Claude Haiku. Custom React hooks render components in chat, and each user gets a usage limit and one-click setup for their own agent.",
           "Designed TBG's multi-tenant identity platform on Amazon Cognito with OAuth 2.0 and OIDC. One login covers TBG Connect, TBG Concourse, and 3 other apps, with tenant admins, passkeys, and a shared token verifier.",
           "Opened TBG APIs to product information management (PIM) partners with machine-to-machine OAuth.",
