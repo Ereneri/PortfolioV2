@@ -9,8 +9,9 @@
         "responsibilities": [
           "Built a Model Context Protocol (MCP) gateway where each product publishes its tools. It checks the user's token and the acting agent's token, then exposes only the tools that user is granted, with Zod-validated inputs and agent-facing error messages that guide multi-step workflows. About 20 tools run on the pilot site.",
           "Built an in-app AI assistant on AWS Bedrock (Claude Haiku) with per-user usage limits and custom hooks that render interactive React components, such as file lists with actions, inside the chat. Currently in preview.",
-          "Built the shared OAuth 2.0/OIDC platform on Amazon Cognito that gives one login across TBG Connect, TBG Concourse, and other internal and client apps, with per-app role policies, tenant-scoped admins, passkeys, TOTP, WAF controls, and a shared npm package for JWT verification.",
-          "Added machine-to-machine OAuth resource servers used by external product information management (PIM) partners and MCP clients, with Dynamic Client Registration and WAF rate-limit exceptions for cloud agent providers that share IP addresses.",
+          "Architected the company's multi-tenant identity platform (OAuth 2.0/OIDC on Amazon Cognito), giving staff and clients one login across TBG Connect, TBG Concourse, and other apps, with per-app role policies, delegated tenant admins, passkeys, TOTP, WAF controls, and a shared npm package for JWT verification.",
+          "Opened our APIs to external product information management (PIM) partners and MCP clients with machine-to-machine OAuth, Dynamic Client Registration, and WAF rate-limit exceptions for cloud agent providers that share IP addresses.",
+          "Built the platform admin console with health checks for each platform, cross-environment version comparison driven by GitHub Actions that increment major and minor versions with commit checks, a user audit trail, a policy editor, and toggles for integrations and feature flags.",
           "Built an inbound email platform on Amazon SES and EventBridge with signature validation, plus a parser that turns an installation partner's status emails into install records in our system."
         ]
       },
