@@ -8,10 +8,9 @@
         "period": "September 2026 - Present",
         "responsibilities": [
           "Built the Model Context Protocol (MCP) gateway that lets AI agents act for users. It checks the user's token and the agent's actor token, then exposes only that user's tools out of 20 Zod-validated tools.",
-          "Built multi-agent loops in Google Antigravity that plan, code, review, and test changes across a mix of models.",
           "Launched an AI assistant preview on AWS Bedrock with Claude Haiku. Custom React hooks render components in chat, and each user gets a usage limit and one-click setup for their own agent.",
-          "Designed TBG's multi-tenant identity platform on Amazon Cognito with OAuth 2.0 and OIDC. One login covers TBG Connect, TBG Concourse, and 3 other apps, with tenant admins, passkeys, and a shared token verifier.",
-          "Opened TBG APIs to product information management (PIM) partners with machine-to-machine OAuth.",
+          "Designed The Bernard Group's multi-tenant identity platform on AWS Cognito with OAuth 2.0 and OIDC. One login covers all external-facing applications, with tenant admins, passkeys, and a shared token verifier package.",
+          "Opened an installation tracking platform's APIs to product information management (PIM) partners with tenant-scoped machine-to-machine access.",
           "Created the platform admin console with per-app health checks, a user audit trail, a policy editor, and feature flags. GitHub Actions version each app, so the console compares versions across environments.",
           "Set up a shared SES inbound email domain with IT, then parsed a partner's status emails into install records."
         ]
@@ -22,8 +21,8 @@
         "responsibilities": [
           "Saved production up to 6 hours/day with an event-driven service that moves 2,200+ order files/week across the order-intake system, the ERP, and an on-prem file server, cascading moves through chained reorders.",
           "Built the observability dashboard that became the foundation of the team-wide service monitor. It tracks event state and retries, and draws uptime graphs and degraded-system banners from CloudWatch.",
-          "Extracted financial data from project estimates with an event-driven AWS Bedrock pipeline, now in preview.",
-          "Cut planned labor hours 30% with a Node.js WebSocket queue that schedules multi-step jobs concurrently.",
+          "Built an event-driven Intelligent Document Processing (IDP) pipeline with AWS Bedrock that extracts contextual and financial data from project estimates.",
+          "Cut planned labor hours 30% with a Node.js WebSocket queue that lets operators run multi-step jobs at once.",
           "Led an intern team's full-stack project, running design and code reviews and coordinating with HR and Design.",
           "Shipped TBG Connect, a client project portal with S3 file exchange, event-driven notifications, and ERP sync.",
           "Moved TLS termination to an AWS Application Load Balancer, ending manual SSL certificate setup for 12+ operators."
@@ -33,7 +32,7 @@
         "title": "Software Engineer Intern",
         "period": "May 2024 - August 2024",
         "responsibilities": [
-          "Cut Braintree fees 0.2 to 0.5% with Level 2 purchasing card data and added PayPal checkout in Spring Boot.",
+          "Cut Braintree transaction fees 0.2 to 0.5% with Level 2 purchasing card data and added PayPal checkout.",
           "Replaced printed engineering packets company-wide with a QR code microservice serving 1,000+ requests/day."
         ]
       }
