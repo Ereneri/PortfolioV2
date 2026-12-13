@@ -7,11 +7,11 @@
         "title": "Software Engineer",
         "period": "September 2026 - Present",
         "responsibilities": [
-          "Built the Model Context Protocol (MCP) gateway that lets AI agents act for users. It checks the user's token and the agent's actor token, then exposes only that user's tools out of 20 Zod-validated tools.",
-          "Launched an AI assistant preview on AWS Bedrock with Claude Haiku. Custom React hooks render components in chat, and each user gets a usage limit and one-click setup for their own agent.",
-          "Designed The Bernard Group's multi-tenant identity platform on AWS Cognito with OAuth 2.0 and OIDC. One login covers all external-facing applications, with tenant admins, passkeys, and a shared token verifier package.",
-          "Opened an installation tracking platform's APIs to product information management (PIM) partners with tenant-scoped machine-to-machine access.",
-          "Created the platform admin console with per-app health checks, a user audit trail, a policy editor, and feature flags. GitHub Actions version each app, so the console compares versions across environments.",
+          "Built the Model Context Protocol (MCP) gateway that lets AI agents act for clients and staff, verifying user and agent tokens so each agent sees only its user's permitted tools out of about 20 Zod-validated pilot tools.",
+          "Shipped an in-app AI assistant preview on Amazon Bedrock and Claude Haiku that renders interactive React components in chat, with per-user usage limits and one-click setup to connect users' own agents over MCP.",
+          "Designed and built the multi-tenant identity platform on Amazon Cognito, OAuth 2.0, and OIDC that runs login for every external-facing app, with passkeys, tenant admins, and a token-verifier package other developers reuse.",
+          "Opened tenant-scoped, machine-to-machine API access to product information management (PIM) partners.",
+          "Built the platform admin console for per-app health checks, user audit trails, policy edits, and feature flags, with GitHub Actions that auto-version every app so admins can compare environments.",
           "Set up a shared SES inbound email domain with IT, then parsed a partner's status emails into install records."
         ]
       },
@@ -19,9 +19,9 @@
         "title": "Associate Software Engineer",
         "period": "June 2025 - September 2026",
         "responsibilities": [
-          "Saved production up to 6 hours/day by unifying the order-intake system, the ERP, and an on-prem file server into one event-driven service that moves 2,200+ order files/week.",
-          "Built the observability dashboard that became the foundation of the team-wide service monitor. It tracks event state and retries, and draws uptime graphs and degraded-system banners from CloudWatch.",
-          "Built an event-driven Intelligent Document Processing (IDP) pipeline with AWS Bedrock that extracts contextual and financial data from project estimates.",
+          "Saved the production team up to 6 hours/day by unifying the order-intake system, the ERP, and an on-prem file server into one event-driven service that moves 2,200+ order files/week.",
+          "Built the file service's observability dashboard (event state, retries, CloudWatch uptime graphs) behind Google SSO, which became the foundation of the team-wide service monitor.",
+          "Built an event-driven Amazon Bedrock pipeline that extracts contextual and financial data from project estimates.",
           "Cut planned labor hours 30% with a Node.js WebSocket queue that lets operators run multi-step jobs at once.",
           "Led an intern team's full-stack project, running design and code reviews and coordinating with HR and Design.",
           "Shipped TBG Connect, a client project portal with S3 file exchange, event-driven notifications, and ERP sync.",
@@ -32,7 +32,7 @@
         "title": "Software Engineer Intern",
         "period": "May 2024 - August 2024",
         "responsibilities": [
-          "Cut Braintree transaction fees 0.2 to 0.5% with Level 2 purchasing card data and added PayPal checkout.",
+          "Cut Braintree payment fees 0.2 to 0.5% with Level 2 card data in Spring Boot, and added PayPal checkout.",
           "Replaced printed engineering packets company-wide with a QR code microservice serving 1,000+ requests/day."
         ]
       }
@@ -61,8 +61,7 @@
         "period": "May 2023 - September 2023",
         "responsibilities": [
           "Built a bot that validates a production process handling 17,000+ transactions/day.",
-          "Cut QA regression runtime up to 80% with a JavaScript redesign.",
-          "Built an alert for low work volume that replaced 6 daily manual checks."
+          "Cut QA regression runtime up to 80% in JavaScript and replaced 6 daily manual checks with a low-volume alert."
         ]
       }
     ]
