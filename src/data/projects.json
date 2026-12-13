@@ -8,7 +8,7 @@
     "image": "caffein8.png",
     "cover": {"src": "caffein8/2026/desktop-brand-profile.png", "focus": [0.5, 0.15]},
     "description": "A full-stack social platform for energy drink fans to discover drinks, log what they're drinking, and follow new releases from their favorite brands. The web app is live at caffein8.io, and the iOS app is in progress, both from one Expo codebase.",
-    "fullDescription": "caffein8 is a social platform built around tracking energy drinks, the way Strava is built around workouts. Users log drinks from a catalog of 1,600+ drinks from 198 brands, rate them, and build a personal drink history. Each drink page lists caffeine content, calories, and regional availability, and users can submit missing drinks for admin approval. Social features include follows, activity feeds, likes, and comments. Profiles track day streaks, weekly caffeine totals, and a ranked drink shelf, and users earn badges across 48 brand and flavor collections. One search covers posts, drinks, brands, and users, and guests can browse the feed, catalog, brands, and profiles without an account. The app is one Expo and React Native codebase for web, iOS, and Android, with Redux Toolkit and RTK Query for client state and data fetching. The web app is live at caffein8.io on Cloudflare Pages, with Pages Functions that render SEO pages, and the iOS app is in progress. The backend runs on Supabase, with a Postgres database of 33 tables and 73 row-level security policies, full-text search, pgmq and pg_cron job queues for push notifications and image processing, and Deno edge functions. Images are stored in Cloudflare R2 and served from cdn.caffein8.io. Users sign in with Google through Supabase Auth. I built caffein8 with Claude Code and Codex, using custom skills and MCP integrations.",
+    "fullDescription": "caffein8 is a social platform built around tracking energy drinks, the way Strava is built around workouts. Users log drinks from a catalog of 1,600+ drinks from 198 brands, rate them, and build a personal drink history. Each drink page lists caffeine content, calories, and regional availability, and users can submit missing drinks for admin approval. Social features include follows, activity feeds, likes, and comments. Profiles track day streaks, weekly caffeine totals, and a ranked drink shelf, and users earn badges across brand and flavor collections. One search covers brands, drinks, and posts, and guests can browse the feed, catalog, brands, and profiles without an account. The app is one Expo and React Native codebase for web, iOS, and Android, with Redux Toolkit and RTK Query for client state and data fetching, MMKV caching for offline use, and Sentry for error tracking. The web app is live at caffein8.io on Cloudflare Pages, where Pages Functions render SEO and Open Graph tags for drink, brand, and profile pages, and the iOS app is in progress. I designed the image pipeline. The app uploads to a private Cloudflare R2 bucket with a presigned URL, an edge function checks the file type and strips EXIF and GPS data before publishing it, and Cloudflare serves fixed image sizes from cdn.caffein8.io with a one-year edge cache. A pgmq and pg_cron queue pre-builds WebP sizes for catalog and brand art. Auth email goes through a Supabase Send Email hook that verifies webhook signatures, renders React Email templates, and sends through Resend. The backend runs on Supabase, with Postgres row-level security, full-text search, pgmq queues for push notifications, and Deno edge functions. Users sign in with email or Google, and Turnstile protects sign-up and login. GitHub Actions run tsc and Jest on every pull request. I built caffein8 with Claude Code and Codex, using custom skills and MCP integrations.",
     "technologies": [
       "React Native",
       "Expo",
@@ -17,9 +17,14 @@
       "Redux Toolkit",
       "Supabase",
       "PostgreSQL",
+      "Deno",
       "Cloudflare R2",
       "Cloudflare Pages",
+      "Cloudflare Image Resizing",
+      "Resend",
+      "React Email",
       "NativeWind",
+      "Sentry",
       "MCP",
       "Claude Code",
       "Codex"
@@ -32,7 +37,7 @@
       { "type": "image", "url": "caffein8/2026/mobile-drink-detail.png", "width": "small", "caption": "Mobile Drink Details" },
       { "type": "image", "url": "caffein8/2026/mobile-user-profile.png", "width": "small", "caption": "Mobile Profile with Streak Tracking" },
       { "type": "image", "url": "caffein8/2026/desktop-catalog.png", "width": "medium", "caption": "Drink Catalog with Sort and Brand Filters" },
-      { "type": "image", "url": "caffein8/2026/desktop-catalog-quick-view.png", "width": "medium", "caption": "Drink Quick View" },
+      { "type": "image", "url": "caffein8/2026/desktop-catalog-quick-view.png", "width": "medium", "caption": "Drink Filters by Type, Caffeine, and Brand" },
       { "type": "image", "url": "caffein8/2026/desktop-brand-profile.png", "width": "full", "caption": "Brand Profile" },
       { "type": "image", "url": "caffein8/2026/desktop-drink-detail.png", "width": "medium", "caption": "Drink Details with Community Rating" },
       { "type": "image", "url": "caffein8/2026/desktop-user-profile.png", "width": "medium", "caption": "User Profile with Streaks and Weekly Caffeine" },
@@ -40,7 +45,7 @@
       { "type": "image", "url": "caffein8/2026/mobile-search-results.png", "width": "small", "caption": "Mobile Unified Search" },
       { "type": "image", "url": "caffein8/2026/mobile-badges.png", "width": "small", "caption": "Mobile Achievement Badges" },
       { "type": "image", "url": "caffein8/2026/desktop-badges-all.png", "width": "medium", "caption": "Badge Collections" },
-      { "type": "image", "url": "caffein8/2026/desktop-search-results.png", "width": "medium", "caption": "Search Across Posts, Drinks, Brands and Users" }
+      { "type": "image", "url": "caffein8/2026/desktop-search-results.png", "width": "medium", "caption": "Search Across Brands, Drinks, and Posts" }
     ]
   },
   {
