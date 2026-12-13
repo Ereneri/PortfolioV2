@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion } from "motion/react";
 import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import AsciiTitle from "../components/AsciiTitle";
-import Reveal from "../components/Reveal";
 import Scramble from "../components/Scramble";
 import SignalImage from "../components/SignalImage";
 import { Btn, Rule, Ticks } from "../components/Bits";
@@ -128,7 +127,7 @@ export default function About() {
         <div className="grid">
           <figure className="about-portrait frame">
             <Ticks />
-            <SignalImage src="profilepicture.jpeg" className="media cut" label="Portrait of Eren Erisgen at the Golden Gate Bridge" cell={2} focus={[0.5, 0.3]} contrast={1.15} revealMs={1300} />
+            <SignalImage src="profilepicture.jpeg" className="media cut" label="Portrait of Eren Erisgen at the Golden Gate Bridge" focus={[0.5, 0.3]} />
           </figure>
           <div className="about-id">
             <p className="t-meta">Profile</p>
@@ -150,45 +149,46 @@ export default function About() {
 
       <section className="section" aria-labelledby="am">
         <div className="wrap grid split">
-          <Reveal className="split-label"><h2 className="t-h2" id="am"><Scramble text="About me" /></h2></Reveal>
-          <Reveal className="split-body" delay={0.06}>
+          <div className="split-label"><h2 className="t-h2" id="am"><Scramble text="About me" /></h2></div>
+          <div className="split-body">
             <p className="t-lead" style={{ maxWidth: "46ch" }}>
               As a Software Engineer, I strive daily to build software that meaningfully improves the lives of users.{" "}
               <span style={{ color: "var(--fg-3)" }}>
                 My education at the University of Minnesota, Twin Cities equipped me with the skills to solve real-world problems
                 effectively, spanning full-stack development to graduate-level algorithms. Through my internship at Thrivent Financial
                 and my current role at The Bernard Group, I've been pushed to challenge assumptions, grow professionally, and
-                continuously work toward being the best engineer I can be.
+                continuously work toward being the best engineer I can be. In Spring 2027, I start the Master of Computer Science
+                program at the University of Illinois Urbana-Champaign.
               </span>{" "}
               I'm especially interested in cloud infrastructure, event-driven architecture, and AI-native development workflows.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="tech" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <Reveal className="sec-head">
+          <div className="sec-head">
             <h2 className="t-h2" id="tech"><Scramble text="Technologies" /></h2>
             <Rule at="18%" />
-          </Reveal>
-          <Reveal><Technologies /></Reveal>
+          </div>
+          <Technologies />
         </div>
       </section>
 
       <section className="section" aria-labelledby="xp" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <Reveal className="sec-head">
+          <div className="sec-head">
             <h2 className="t-h2" id="xp"><Scramble text="Experience" /></h2>
             <Rule at="55%" />
-          </Reveal>
+          </div>
           <div className="log">
             {workExperience.map((o) => (
-              <Reveal as="article" key={o.company} className="grid org">
+              <article key={o.company} className="grid org">
                 <div className="org-id">
                   <div className="sticky">
                     <div className="frame">
-                      <SignalImage src={o.image} label={`${o.company} logo`} cell={2} contrast={1.3} />
+                      <SignalImage src={o.image} label={`${o.company} logo`} />
                     </div>
                     <h3 className="t-h3">{o.company}</h3>
                     <p className="t-meta">{spanOf(o)}</p>
@@ -205,7 +205,7 @@ export default function About() {
                     </section>
                   ))}
                 </div>
-              </Reveal>
+              </article>
             ))}
           </div>
         </div>
@@ -213,13 +213,24 @@ export default function About() {
 
       <section className="section" aria-labelledby="ed" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <Reveal className="sec-head">
+          <div className="sec-head">
             <h2 className="t-h2" id="ed"><Scramble text="Education" /></h2>
             <Rule at="72%" />
-          </Reveal>
-          <Reveal className="panel edu">
+          </div>
+          <div className="panel edu">
             <div className="edu-id">
-              <SignalImage src="umn.jpeg" label="University of Minnesota logo" cell={2} contrast={1.3} />
+              <SignalImage src="uiuc.svg" label="University of Illinois Urbana-Champaign logo" />
+              <div>
+                <h3 className="t-h3" style={{ marginBottom: 10 }}>University of Illinois Urbana-Champaign</h3>
+                <p>Master of Computer Science</p>
+                <p className="t-meta" style={{ marginTop: 8 }}>Champaign, Illinois / January 2027 - December 2028</p>
+              </div>
+            </div>
+            <div className="edu-gpa"><span className="big">2028</span><span className="t-meta">Expected<br />graduation</span></div>
+          </div>
+          <div className="panel edu">
+            <div className="edu-id">
+              <SignalImage src="umn.jpeg" label="University of Minnesota logo" />
               <div>
                 <h3 className="t-h3" style={{ marginBottom: 10 }}>University of Minnesota, Twin Cities</h3>
                 <p>Bachelor of Science in Computer Science</p>
@@ -227,7 +238,7 @@ export default function About() {
               </div>
             </div>
             <div className="edu-gpa"><span className="big">3.94</span><span className="t-meta">GPA<br />of 4.0</span></div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

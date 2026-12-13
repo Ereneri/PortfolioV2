@@ -1,17 +1,14 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import AsciiTitle from "../components/AsciiTitle";
-import Reveal from "../components/Reveal";
 import Scramble from "../components/Scramble";
 import SignalImage from "../components/SignalImage";
 import { Btn, Rule, Status, Ticks } from "../components/Bits";
 import { coverProps, projects } from "../lib/data";
-import { EASE, clean } from "../lib/env";
+import { clean } from "../lib/env";
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 const SLOTS = ["card--a", "card--b", "card--c"];
-const CARD_CELL = [2, 3, 2];
 const BUILD_SHOTS = ["caffein8/2026/mobile-catalog.png", "caffein8/2026/mobile-drink-detail.png", "caffein8/2026/mobile-user-profile.png"];
 
 const profileOf = (p) => JSON.stringify({
@@ -23,16 +20,6 @@ const profileOf = (p) => JSON.stringify({
     ...(p.githubUrl ? [["Source", "GitHub"]] : p.liveUrl ? [["Live", new URL(p.liveUrl).host]] : []),
   ],
 });
-
-function Rise({ delay, children, className }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div className={className} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay, ease: EASE }}>
-      {children}
-    </motion.div>
-  );
-}
 
 export default function Home() {
   const current = projects.find((p) => p.currentlyBuilding);
@@ -53,25 +40,18 @@ export default function Home() {
               cell={3}
               cellSm={2}
               focus={[0.5, 0.6]}
-              gamma={1.3}
-              contrast={1.45}
-              bright={0.01}
-              sharpen={0.9}
               gContrast={1.3}
               gBright={0.05}
-              revealMs={1500}
             />
           </div>
           <div className="hero-copy">
             <Scramble as="p" className="t-meta hero-eyebrow" text="Software Engineer" trigger="mount" delay={200} duration={520} />
             <AsciiTitle as="h1" className="hero-name" text="Eren Erisgen" lines max={30} decode="load" delay={300} />
-            <Rise delay={0.85}>
-              <p className="hero-sub">Building thoughtful software from Minneapolis, MN.</p>
-            </Rise>
-            <Rise delay={0.95} className="hero-ctas">
+            <p className="hero-sub">Building thoughtful software from Minneapolis, MN.</p>
+            <div className="hero-ctas">
               <Btn as={Link} to="/projects" solid>View projects <ArrowRight aria-hidden="true" /></Btn>
               <Btn as={Link} to="/about">About me</Btn>
-            </Rise>
+            </div>
           </div>
         </div>
       </section>
@@ -79,11 +59,11 @@ export default function Home() {
       {/* INTRO: portrait in the left third, statement from the 1/3 line */}
       <section className="section" aria-label="About">
         <div className="wrap grid">
-          <Reveal as="figure" className="intro-portrait frame">
+          <figure className="intro-portrait frame">
             <Ticks />
-            <SignalImage src="profilepicture.jpeg" className="media cut" label="Portrait of Eren Erisgen" cell={2} focus={[0.5, 0.3]} contrast={1.15} />
-          </Reveal>
-          <Reveal className="intro-copy" delay={0.08}>
+            <SignalImage src="profilepicture.jpeg" className="media cut" label="Portrait of Eren Erisgen" focus={[0.5, 0.3]} />
+          </figure>
+          <div className="intro-copy">
             <p className="statement">
               Howdy! I'm Eren, a software engineer based in Minneapolis, Minnesota.{" "}
               <span className="mute">Proud graduate from the</span>{" "}
@@ -93,7 +73,7 @@ export default function Home() {
               <span className="mute">I've explored everything from graduate-level algorithms to event-driven architecture and AI-native development workflows.</span>
             </p>
             <Link className="link" to="/about">About me <ArrowRight aria-hidden="true" /></Link>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -101,11 +81,11 @@ export default function Home() {
       {current && (
         <section className="section" aria-labelledby="building-h" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <Reveal className="sec-head">
+            <div className="sec-head">
               <h2 className="t-h2" id="building-h"><Scramble text="Currently building" /></h2>
               <Rule />
-            </Reveal>
-            <Reveal as={Link} to={`/projects/${current.id}`} className="panel build" data-cursor="Open file" data-pad="0">
+            </div>
+            <Link to={`/projects/${current.id}`} className="panel build" data-cursor="Open file" data-pad="0">
               <div className="build-copy">
                 <p className="t-meta"><Status /></p>
                 <AsciiTitle as="h3" className="build-name" text={current.name} max={16} />
@@ -119,11 +99,11 @@ export default function Home() {
                 {BUILD_SHOTS.map((s, i) => (
                   <div key={s} className="frame">
                     <Ticks />
-                    <SignalImage src={s} className="media cut" label={`${current.name} mobile screen ${i + 1}`} cell={2} focus={[0.5, 0]} contrast={1.3} />
+                    <SignalImage src={s} className="media cut" label={`${current.name} mobile screen ${i + 1}`} focus={[0.5, 0]} />
                   </div>
                 ))}
               </div>
-            </Reveal>
+            </Link>
           </div>
         </section>
       )}
@@ -131,17 +111,17 @@ export default function Home() {
       {/* FEATURED: A and C stack in cols 1-7, B is the tall one on the 2/3 line */}
       <section className="section" aria-labelledby="featured-h" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <Reveal className="sec-head">
+          <div className="sec-head">
             <h2 className="t-h2" id="featured-h"><Scramble text="Featured projects" /></h2>
             <Rule at="40%" />
             <Link className="link" to="/projects" data-cursor="Index">View projects <ArrowRight aria-hidden="true" /></Link>
-          </Reveal>
+          </div>
           <div className="grid feat">
             {featured.map((p, i) => (
-              <Reveal key={p.id} as={Link} to={`/projects/${p.id}`} className={`card ${SLOTS[i]}`} delay={i * 0.08} data-cursor="Open file" data-profile={profileOf(p)}>
+              <Link key={p.id} to={`/projects/${p.id}`} className={`card ${SLOTS[i]}`} data-cursor="Open file" data-profile={profileOf(p)}>
                 <div className="frame">
                   <Ticks />
-                  <SignalImage {...coverProps(p)} className="media cut" label={`${p.name} preview`} cell={CARD_CELL[i]} />
+                  <SignalImage {...coverProps(p)} className="media cut" label={`${p.name} preview`} />
                 </div>
                 <div>
                   <div className="card-row">
@@ -151,7 +131,7 @@ export default function Home() {
                   <p className="t-body">{clean(p.description)}</p>
                   <p className="t-meta card-meta">{p.updatedAt} / {p.technologies.slice(0, 3).join(", ")}</p>
                 </div>
-              </Reveal>
+              </Link>
             ))}
           </div>
         </div>

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, X } from "@phosphor-icons/react";
 import AsciiTitle from "../components/AsciiTitle";
-import Reveal from "../components/Reveal";
 import SignalImage from "../components/SignalImage";
 import { Status, Ticks } from "../components/Bits";
 import { coverProps, projects } from "../lib/data";
@@ -69,12 +68,12 @@ export default function Projects() {
 
       <section className="wrap pl-body grid" aria-label="Project index">
         <ul className="pl-list">
-          {shown.map((p, i) => {
+          {shown.map((p) => {
             const c = coverProps(p);
             return (
-              <Reveal as="li" key={p.id} delay={Math.min(i, 6) * 0.05} onPointerEnter={() => setActiveId(p.id)} onFocus={() => setActiveId(p.id)}>
+              <li key={p.id} onPointerEnter={() => setActiveId(p.id)} onFocus={() => setActiveId(p.id)}>
                 <Link className={`pl-row${active && active.id === p.id ? " is-active" : ""}`} to={`/projects/${p.id}`} data-cursor="Open file" data-pad="0">
-                  <SignalImage {...c} className="pl-thumb cut" decorative cell={2} />
+                  <SignalImage {...c} className="pl-thumb cut" decorative />
                   <div className="pl-main">
                     <AsciiTitle as="h2" className="pl-name" text={p.name} max={10} maxSm={5} min={6} />
                     <p className="t-body">{clean(p.description)}</p>
@@ -86,7 +85,7 @@ export default function Projects() {
                   </div>
                   <ArrowUpRight className="pl-go" aria-hidden="true" />
                 </Link>
-              </Reveal>
+              </li>
             );
           })}
           {!shown.length && (
@@ -97,12 +96,12 @@ export default function Projects() {
           )}
         </ul>
 
-        {/* Live preview: replays the image load-in for the hovered or focused row */}
+        {/* Live preview of the hovered or focused row */}
         {active && (
           <aside className="pl-preview" aria-hidden="true">
             <div className="frame">
               <Ticks />
-              <SignalImage key={active.id} {...coverProps(active)} className="media cut" decorative cell={3} revealMs={650} />
+              <SignalImage key={active.id} {...coverProps(active)} className="media cut" decorative />
             </div>
             <div className="panel pv-read">
               <div className="pf-head"><span>Profile</span><span>{active.id}</span></div>

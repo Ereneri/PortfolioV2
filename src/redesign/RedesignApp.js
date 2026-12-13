@@ -29,41 +29,14 @@ const applyTheme = (t) => {
   Signal.all.forEach((s) => s.retheme());
 };
 
-// Route changes play the Bayer veil: cover, swap the page, scroll to top, uncover.
-function TransitionRoutes() {
-  const location = useLocation();
-  const [shown, setShown] = useState(location);
-
-  useEffect(() => {
-    if (location.key === shown.key) return undefined;
-    if (location.pathname === shown.pathname) {
-      setShown(location); // hash / search only
-      return undefined;
-    }
-    let live = true;
-    veil.cover(TOK.bg).then(() => {
-      if (!live) return;
-      setShown(location);
-      window.scrollTo(0, 0);
-      requestAnimationFrame(() => veil.uncover(TOK.bg));
-    });
-    return () => { live = false; };
-  }, [location, shown]);
-
-  return (
-    <Routes location={shown}>
-      <Route path="/" element={<Home />} />
-      <Route path="/projects" element={<Projects />} />
-      <Route path="/projects/:projectId" element={<ProjectDetail />} />
-      <Route path="/about" element={<About />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-}
-
 export default function RedesignApp() {
   const { setVersion } = useVersion();
+  const { pathname } = useLocation();
   const [theme, setTheme] = useState(readTheme);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useLayoutEffect(() => {
     applyTheme(theme);
@@ -94,7 +67,13 @@ export default function RedesignApp() {
     <div className="rd">
       <Nav theme={theme} onToggleTheme={toggleTheme} onClassic={toClassic} />
       <main id="main" tabIndex={-1}>
-        <TransitionRoutes />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:projectId" element={<ProjectDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer onClassic={toClassic} />
     </div>

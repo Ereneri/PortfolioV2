@@ -493,6 +493,7 @@ html:has(.rd) { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--n
 .rd .edu-id .dither { width: 64px; height: 64px; flex: none; }
 .rd .edu-id p { color: var(--fg-2); }
 .rd .edu-gpa { grid-column: 9 / -1; display: flex; align-items: flex-end; gap: 14px; }
+.rd .edu + .edu { margin-top: var(--gap); }
 .rd .edu-gpa .big { font: 800 clamp(3.5rem, 7vw, 6.5rem)/.8 var(--display); letter-spacing: -.08em; }
 
 /* ---------- projects index ---------- */
@@ -601,7 +602,7 @@ html:has(.rd) { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--n
 /* ---------- motion bits ---------- */
 
 
-/* page / theme transition veil */
+/* theme transition veil */
 .veil { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 96; pointer-events: none; image-rendering: pixelated; }
 
 

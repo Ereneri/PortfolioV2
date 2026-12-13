@@ -2,24 +2,23 @@ import { useEffect, useRef } from "react";
 import Signal from "../lib/signalImage";
 import { asset } from "../lib/env";
 
-// React wrapper for the canvas load-in (see lib/signalImage.js for the options).
-// Renders a sized box; the canvas is created inside it on mount and torn down on unmount,
-// so changing `src` replays the load-in.
+// React wrapper for the canvas image (see lib/signalImage.js for the options).
+// Renders a sized box; the canvas is created inside it on mount and torn down on unmount.
 export default function SignalImage({
   src,
   as: Tag = "div",
   className = "",
   label,
   decorative = false,
-  cell, cellSm, focus, contrast, bright, gamma, sharpen, gContrast, gBright,
-  fit, inset, pool, invert, rest, hover, ratio, minRatio, autoReveal, revealMs,
+  cell, cellSm, focus, gContrast, gBright,
+  fit, inset, invert, rest, hover, ratio, minRatio,
   ...props
 }) {
   const ref = useRef(null);
   const url = asset(src);
   const opts = JSON.stringify({
-    src: url, cell, cellSm, focus, contrast, bright, gamma, sharpen, gContrast, gBright,
-    fit, inset, pool, invert, rest, hover, ratio, minRatio, autoReveal, revealMs,
+    src: url, cell, cellSm, focus, gContrast, gBright,
+    fit, inset, invert, rest, hover, ratio, minRatio,
   });
 
   useEffect(() => {
