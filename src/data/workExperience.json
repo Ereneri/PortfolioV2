@@ -19,7 +19,7 @@
         "title": "Associate Software Engineer",
         "period": "June 2025 - September 2026",
         "responsibilities": [
-          "Saved production up to 6 hours/day with an event-driven service that moves 2,200+ order files/week across the order-intake system, the ERP, and an on-prem file server, cascading moves through chained reorders.",
+          "Saved production up to 6 hours/day by unifying the order-intake system, the ERP, and an on-prem file server into one event-driven service that moves 2,200+ order files/week.",
           "Built the observability dashboard that became the foundation of the team-wide service monitor. It tracks event state and retries, and draws uptime graphs and degraded-system banners from CloudWatch.",
           "Built an event-driven Intelligent Document Processing (IDP) pipeline with AWS Bedrock that extracts contextual and financial data from project estimates.",
           "Cut planned labor hours 30% with a Node.js WebSocket queue that lets operators run multi-step jobs at once.",
