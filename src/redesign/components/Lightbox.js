@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
-import { asset } from "../lib/env";
+import Img from "./Img";
 
 // Full-colour viewer for project screenshots. Modal: everything behind it is inert,
 // Tab is trapped, Escape closes, arrows page, focus returns to the thumbnail.
@@ -46,6 +46,7 @@ export default function Lightbox({ images, index, onIndex, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, index, images.length, onClose, onIndex]);
 
+  if (!open) return null;
   // portalled next to <main> (inside .rd) so making the page inert doesn't disable the viewer
   const host = document.querySelector(".rd") || document.body;
   return createPortal(
@@ -55,25 +56,24 @@ export default function Lightbox({ images, index, onIndex, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label="Media viewer"
-      hidden={!open}
       onClick={(e) => { if (!e.target.closest("img, button")) onClose(); }}
     >
       <div className="lb-bar">
-        <span className="t-meta lb-cap" aria-live="polite">{item?.caption || ""}</span>
+        <span className="t-meta lb-cap" aria-live="polite">{item.caption || ""}</span>
         <div className="lb-nav">
-          <button type="button" className="icon-btn" aria-label="Previous image" data-cursor="Prev" onClick={() => onIndex((index - 1 + images.length) % images.length)}>
+          <button type="button" className="icon-btn" aria-label="Previous image" onClick={() => onIndex((index - 1 + images.length) % images.length)}>
             <CaretLeft aria-hidden="true" />
           </button>
-          <button type="button" className="icon-btn" aria-label="Next image" data-cursor="Next" onClick={() => onIndex((index + 1) % images.length)}>
+          <button type="button" className="icon-btn" aria-label="Next image" onClick={() => onIndex((index + 1) % images.length)}>
             <CaretRight aria-hidden="true" />
           </button>
-          <button ref={closeBtn} type="button" className="icon-btn" aria-label="Close viewer" data-cursor="Close" onClick={onClose}>
+          <button ref={closeBtn} type="button" className="icon-btn" aria-label="Close viewer" onClick={onClose}>
             <X aria-hidden="true" />
           </button>
         </div>
       </div>
       <div className="lb-stage">
-        {item && <img src={asset(item.url)} alt={item.caption || "Project screenshot"} />}
+        <Img key={item.url} src={item.url} alt={item.caption || "Project screenshot"} eager />
       </div>
     </div>,
     host,

@@ -1,24 +1,19 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, X } from "@phosphor-icons/react";
-import AsciiTitle from "../components/AsciiTitle";
-import SignalImage from "../components/SignalImage";
-import { Status, Ticks } from "../components/Bits";
-import { coverProps, projects } from "../lib/data";
-import { clean, isDev } from "../lib/env";
-
-const pad = (n) => String(n).padStart(2, "0");
-const sourceOf = (p) => (p.githubUrl ? "GitHub" : p.liveUrl ? new URL(p.liveUrl).host : "Private");
+import { X } from "@phosphor-icons/react";
+import FilterCarousel from "../components/FilterCarousel";
+import ProjectCard from "../components/ProjectCard";
+import { projects } from "../lib/data";
+import { glide } from "../lib/transitions";
 
 // Stack filters: technologies used by two or more projects, most used first.
 const freq = {};
 projects.forEach((p) => p.technologies.forEach((t) => (freq[t] = (freq[t] || 0) + 1)));
-const COMMON = Object.keys(freq).filter((t) => freq[t] > 1).sort((a, b) => freq[b] - freq[a] || a.localeCompare(b));
+const COMMON = Object.keys(freq).filter((t) => freq[t] > 1).sort((a, b) => freq[b] - freq[a] || a.localeCompare(b))
+  .map((t) => [t, freq[t]]);
 
 export default function Projects() {
   const [q, setQ] = useState("");
   const [tech, setTech] = useState(null);
-  const [activeId, setActiveId] = useState(projects[0].id);
 
   const shown = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -28,91 +23,39 @@ export default function Projects() {
     );
   }, [q, tech]);
 
-  // keep the preview on a visible project
-  const active = shown.find((p) => p.id === activeId) || shown[0] || null;
-  const reset = () => { setQ(""); setTech(null); };
+  const reset = () => glide(() => { setQ(""); setTech(null); });
 
   return (
     <>
       <section className="wrap pl-head" aria-labelledby="pl-title">
-        <div className="grid">
-          <AsciiTitle as="h1" className="pl-title" id="pl-title" text="Projects" max={26} decode="load" delay={150} />
-          <p className="t-meta pl-count" aria-live="polite">{pad(shown.length)} / {pad(projects.length)} files</p>
+        <div className="pl-title">
+          <h1 className="t-title" id="pl-title">Projects</h1>
+          <p className="t-meta pl-count" aria-live="polite">{shown.length === projects.length ? `${projects.length} projects` : `${shown.length} of ${projects.length} projects`}</p>
         </div>
-        <div className="pl-tools grid">
+        <div className="pl-tools">
           <div className="field pl-search">
-            <label className="t-meta" htmlFor="q">Search files</label>
+            <label className="t-meta" htmlFor="q">Search projects</label>
             <div className="search">
-              <span className="prompt" aria-hidden="true">&gt;</span>
               <input id="q" type="search" autoComplete="off" spellCheck="false" placeholder="Name, description or technology" value={q} onChange={(e) => setQ(e.target.value)} />
               {q && (
-                <button type="button" className="clear" aria-label="Clear search" data-cursor="Clear" onClick={() => setQ("")}>
+                <button type="button" className="clear" aria-label="Clear search" onClick={() => setQ("")}>
                   <X aria-hidden="true" />
                 </button>
               )}
             </div>
           </div>
-          <div className="field pl-filters">
-            <span className="sr-only" id="f-label">Filter by stack</span>
-            <div className="filters" role="group" aria-labelledby="f-label">
-              <button type="button" className="fchip" aria-pressed={!tech} onClick={() => setTech(null)}>All</button>
-              {COMMON.map((t) => (
-                <button key={t} type="button" className="fchip" aria-pressed={tech === t} onClick={() => setTech(t)}>
-                  {t} <span className="n">{freq[t]}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterCarousel label="Filter by stack" items={COMMON} value={tech} onChange={(t) => glide(() => setTech(t))} />
         </div>
       </section>
 
-      <section className="wrap pl-body grid" aria-label="Project index">
-        <ul className="pl-list">
-          {shown.map((p) => {
-            const c = coverProps(p);
-            return (
-              <li key={p.id} onPointerEnter={() => setActiveId(p.id)} onFocus={() => setActiveId(p.id)}>
-                <Link className={`pl-row${active && active.id === p.id ? " is-active" : ""}`} to={`/projects/${p.id}`} data-cursor="Open file" data-pad="0">
-                  <SignalImage {...c} className="pl-thumb cut" decorative />
-                  <div className="pl-main">
-                    <AsciiTitle as="h2" className="pl-name" text={p.name} max={10} maxSm={5} min={6} />
-                    <p className="t-body">{clean(p.description)}</p>
-                    <p className="t-meta">
-                      {isDev(p) ? <Status /> : <span>{p.updatedAt}</span>}
-                      <span aria-hidden="true">/</span>
-                      <span className="stk">{p.technologies.slice(0, 3).join(", ")}{p.technologies.length > 3 ? ` +${p.technologies.length - 3}` : ""}</span>
-                    </p>
-                  </div>
-                  <ArrowUpRight className="pl-go" aria-hidden="true" />
-                </Link>
-              </li>
-            );
-          })}
-          {!shown.length && (
-            <li className="pl-empty">
-              <p className="t-lead">No files match.</p>
-              <button type="button" className="link" onClick={reset}>Clear filters <X aria-hidden="true" /></button>
-            </li>
-          )}
-        </ul>
-
-        {/* Live preview of the hovered or focused row */}
-        {active && (
-          <aside className="pl-preview" aria-hidden="true">
-            <div className="frame">
-              <Ticks />
-              <SignalImage key={active.id} {...coverProps(active)} className="media cut" decorative />
-            </div>
-            <div className="panel pv-read">
-              <div className="pf-head"><span>Profile</span><span>{active.id}</span></div>
-              <dl>
-                <dt>Updated</dt><dd>{active.updatedAt}</dd>
-                <dt>Stack</dt>
-                <dd>{active.technologies.slice(0, 6).join(", ")}{active.technologies.length > 6 ? ` +${active.technologies.length - 6} more` : ""}</dd>
-                <dt>Source</dt><dd>{sourceOf(active)}</dd>
-              </dl>
-            </div>
-          </aside>
+      <section className="wrap pl-body" aria-label="Project list">
+        {shown.length ? (
+          <ul className="cards">{shown.map((p) => <li key={p.id} style={{ viewTransitionName: `card-${p.id}` }}><ProjectCard p={p} as="h2" /></li>)}</ul>
+        ) : (
+          <div className="pl-empty">
+            <p className="t-lead">No projects match.</p>
+            <button type="button" className="link" onClick={reset}>Clear filters <X aria-hidden="true" /></button>
+          </div>
         )}
       </section>
     </>
