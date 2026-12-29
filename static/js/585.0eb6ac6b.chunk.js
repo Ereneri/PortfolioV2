@@ -1,0 +1,2 @@
+"use strict";(globalThis.webpackChunkportifoliov2||=[]).push([[585],{585(t,a,r){r.r(a),r.d(a,{default:()=>l});var e=r(926),n=r(519);function l(t,a,r){let[l,s]=a;const o=(0,n.v)(t,{transform:[`translateY(${l})`,`translateY(${s})`]},{ease:"linear",duration:1}),i=(0,e.W)(o,r);return()=>{i(),o.cancel()}}}}]);
+//# sourceMappingURL=585.0eb6ac6b.chunk.js.map

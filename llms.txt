@@ -1,0 +1,75 @@
+# Eren Erisgen
+
+> Eren Erisgen is a software engineer in Minneapolis, Minnesota, working on cloud infrastructure, event-driven architecture and AI-native development workflows.
+
+- [Home](https://ereneri.dev/)
+- [About](https://ereneri.dev/about/): experience, education and technologies
+- [Projects](https://ereneri.dev/projects/): all projects
+- [GitHub](https://github.com/Ereneri)
+- [LinkedIn](https://www.linkedin.com/in/eren-erisgen/)
+
+## Projects
+
+### [Regroup](https://ereneri.dev/projects/regroup/)
+
+Regroup is a trip planner for groups of friends. Everyone on a trip shares one schedule, votes on ideas, tracks arrivals, and splits costs. It has its own bird mascot, drawn into about 50 scenes for plans, travel, and stays. It is a Next.js web app and a native SwiftUI iPhone app on one Supabase backend. Row-level security in Postgres limits trip data to the people on the trip. The web and iPhone apps run the same JSON test fixtures, so the expense math has to match in TypeScript and Swift. The iPhone app uses MapKit for the schedule map, WidgetKit for widgets, and ActivityKit for Live Activities that follow a friend's flight. The web app runs on Cloudflare Workers. GitHub Actions runs Vitest, Playwright, and the iPhone test suites, along with SQL checks against a throwaway Postgres. Weather, automatic flight updates, and paid plans are built and not switched on yet.
+
+- Status: in development
+- Technologies: Next.js, React, TypeScript, SwiftUI, Supabase, PostgreSQL, Swift, Tailwind, shadcn/ui, TanStack Query, Deno, Cloudflare Workers, Cloudflare R2, WidgetKit, ActivityKit, MapKit, WeatherKit, Stripe, StoreKit, Playwright, Vitest, GitHub Actions, PostHog, Claude Code
+- Live: https://letsregroup.app
+
+### [caffein8](https://ereneri.dev/projects/caffein8/)
+
+caffein8 is a social app built around caffeine, the way Strava is built around workouts. People log drinks from a catalog of 1,600+ drinks and 200+ brands, rate them out of 8, and tag who they drank with. Profiles track streaks, badges, and a ranked shelf, and every December turns the year into a set of recap cards. The app is one Expo and React Native codebase for web, iOS, and Android, with Redux Toolkit Query for data and Sentry for error tracking. The backend is Supabase, with row-level security in Postgres and Deno edge functions. Guests can browse the catalog, brands, and profiles without an account. I designed the image pipeline, where photos upload to a private Cloudflare R2 bucket and an edge function checks the file type and strips EXIF and GPS data before publishing. Cloudflare then serves fixed image sizes with a one-year edge cache. Pages Functions add search and link previews for drink, brand, and profile pages.
+
+- Status: in development
+- Technologies: React Native, Expo, React Native Web, TypeScript, Redux Toolkit, Supabase, PostgreSQL, Deno, Cloudflare R2, Cloudflare Pages, Cloudflare Image Resizing, Resend, React Email, NativeWind, Sentry, GitHub Actions, MCP, Claude Code, Codex
+- Live: https://caffein8.io
+
+### [Kafka Streams](https://ereneri.dev/projects/kafka-streams/)
+
+Designed three stateful Kafka Streams pipelines with multi-stream joins, windowed aggregations, and demographic filtering to process large-scale real-time events across a distributed architecture. Developed three Apache Kafka Streams applications for a fictional music streaming platform, 'Utopia', as part of a graduate-level course on Event-Driven Architecture, processing millions of events to deliver business intelligence insights. The project answers three key business questions: identifying trending artists by demographic and location, tracking the most profitable venues based on ticket sales, and clustering customers who share the same favorite artist for targeted campaigns. The work demonstrates proficiency in event-driven architecture and distributed systems design principles.
+
+- Status: updated April 2025
+- Technologies: Java, Apache Kafka Streams, JUnit, Event-Driven Architecture, Stream Processing
+- Source: https://github.com/Ereneri/stream-processing-workshop-group-ug
+
+### [NEAT Flappy Bird](https://ereneri.dev/projects/neat-flappy-bird/)
+
+Built a fully functional 1:1 Flappy Bird clone in Java, then implemented the NeuroEvolution of Augmenting Topologies (NEAT) algorithm on top of it, based on the NEAT paper. Each generation keeps the top 20% of birds by fitness, then builds the next generation through crossover and structural and weight mutation, so the network topologies grow as the birds learn. The AI uses several inputs from the game to decide when to flap and plays consistently within 20-30 generations. As a quick project, I built the base game in under 2 days as a development challenge, then wrote the NEAT implementation from scratch using the NEAT paper and online resources. To try it yourself, see the GitHub link above. The repository has two branches, one where the player controls the bird and one where NEAT controls it. Below is a demo of early tests of the NEAT algorithm.
+
+- Status: updated July 7th, 2024
+- Technologies: Java, Java Swing, Neural Networks, Genetic Algorithms
+- Source: https://github.com/Ereneri/java-flappy-bird
+
+### [2048 Solver](https://ereneri.dev/projects/2048-solver/)
+
+This project is an academic paper, written with Samantha Ballesteros, comparing Minimax, Expectimax, and Monte Carlo Tree Search (MCTS) for the stochastic 2048 puzzle game. The project is a fork of an existing 2048 AI solver. I modified its three algorithm implementations, and we co-wrote a parallel experiment harness in C that ran 2,941 games (about 1,000 per algorithm). Minimax had the highest median score (18,048) and a 47% win rate, matching MCTS's 48% at about half the median runtime (5.0 s vs 10.7 s). Expectimax was the fastest but won 5% of games. We visualized the results in R, and the paper covers methodology, experimental design, and the tradeoff between computation time and solution quality. The full paper and analysis are in the media section below.
+
+- Status: updated April 29, 2024
+- Technologies: C, C++, R, AI Search Algorithms
+- Source: https://github.com/Ereneri/cpp-2048-solver
+
+### [PlaneTalk](https://ereneri.dev/projects/planetalk/)
+
+PlaneTalk is a Hackathon project developed by me and Jacob Nauman. This React-based web app allows users to chat with the sun or any planet in our solar system, powered by OpenAI's GPT-3.5. Each planet is given a unique personality based on its characteristics. You can ask it anything from planet composition to the history of its discovery. Explore and learn about our solar system in a fun and engaging way, choosing from one of five education levels to get varying levels of output complexity. All artwork was handcrafted, including animated talking GIFs for each planet (see below). Our web application was built using Django and Django REST Framework as a simple backend with a React frontend. The app uses OpenAI's GPT-3.5 Turbo for large language model capabilities. Check out the GitHub link to see the code and try it out for yourself! (Note: You will need your own OpenAI API key to use the application.)
+
+- Status: updated September 24, 2023
+- Technologies: React, JavaScript, Python, Django, Django REST Framework, OpenAI API
+- Source: https://github.com/JakeNauman/HackUIowa-2023-Project
+
+### [OurToDos](https://ereneri.dev/projects/ourtodos/)
+
+OurToDos is a collaborative project designed to help teams, groups, or roommates organize their to-dos. Users can create lists and add other users to create a shared list. Once added, users can add new tasks or mark tasks as complete. When a task is created, it displays who created it. When a user completes that task, it strikes out the text and displays who completed it. This system provides visibility into who has completed what and who requested tasks. Once a task is completed, it can be deleted by simply clicking the 'X' on the right-hand side of the task list. If a task is not completed yet, it can be edited by clicking on the 'pen' icon. Additionally, users can 'pin' a list by clicking the star next to it on either the 'Home' page or the 'All Lists' page. If a user has a 'pinned' list, the 'Home' page will automatically open that list. A user can 'unpin' a list by simply clicking on the yellow star on the 'All Lists' page. I plan on adding more features and releasing this build for real-world use.
+
+- Status: updated July 11, 2022
+- Technologies: Python, Django, JavaScript, SQLite, Bootstrap
+- Source: https://github.com/Ereneri/OurToDos
+
+### [Space Game](https://ereneri.dev/projects/space-game/)
+
+SpaceGame is a 2D 8-bit space shooter game developed completely in Java! This single-player arcade game challenges users to control a spaceship while avoiding asteroids. Players can shoot rockets to explode asteroids; however, collision causes damage. There are two main health bars: a shield, visible as a blue sphere, and the ship's hull. Once the shield is destroyed, the blue sphere disappears. To repair the spaceship, players can collect rare metals: silver, iron, and gold. These metals increase the user's score, which can be used in the in-game shop. Players can also collect powerups, such as a wrench, to increase health for free. Within the shop, players can purchase health boosts using their score ('mechanic's repair') or press 'H' as a shortcut. The game features a leaderboard, allowing users to enter 3-letter initials to store the top 5 high scores locally. Check out the GitHub link to see the code and try it out for yourself!
+
+- Status: updated June 7, 2022
+- Technologies: Java, Java Swing, Game Development
+- Source: https://github.com/Ereneri/SpaceGame
