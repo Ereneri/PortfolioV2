@@ -2,7 +2,7 @@ import projects from "../../data/projects.json";
 import technologies from "../../data/technologies.json";
 import workExperience from "../../data/workExperience.json";
 import techContext from "../../data/techContext.json";
-import { clean, yearOf } from "./env";
+import { clean } from "./env";
 
 export { projects, workExperience };
 
@@ -56,5 +56,3 @@ export function contextOf(tech) {
   const key = Object.keys(techContext.items).find((k) => k.toLowerCase() === tech.toLowerCase());
   return key ? techContext.items[key] : null;
 }
-
-export const profileRows = (uses, ctx) => [...uses.map((p) => [yearOf(p.updatedAt), p.name]), ...(ctx ? [ctx] : [])];

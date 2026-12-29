@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CircleHalf, ClockCounterClockwise, List, X } from "@phosphor-icons/react";
-import { BrandGlyph } from "./Bits";
+import { List, X } from "@phosphor-icons/react";
 
 const LINKS = [
   ["Home", "/"],
@@ -9,7 +8,7 @@ const LINKS = [
   ["About", "/about"],
 ];
 
-export default function Nav({ theme, onToggleTheme, onClassic }) {
+export default function Nav() {
   const [open, setOpen] = useState(false);
   const btn = useRef(null);
   const menu = useRef(null);
@@ -40,15 +39,13 @@ export default function Nav({ theme, onToggleTheme, onClassic }) {
     };
   }, [open]);
 
-  const light = theme === "light";
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
         <div className="wrap nav-in">
-          <Link className="brand" to="/" data-cursor="Home">
-            <BrandGlyph theme={theme} />
-            <span>Ereneri<span className="dim">.dev</span></span>
+          <Link className="brand" to="/">
+            ereneri<span className="dim">.dev</span>
           </Link>
           <div className="nav-right">
             <nav aria-label="Main">
@@ -60,13 +57,6 @@ export default function Nav({ theme, onToggleTheme, onClassic }) {
                 ))}
               </ul>
             </nav>
-            <button type="button" className="ver-btn" onClick={onClassic} data-cursor="Switch">
-              <ClockCounterClockwise aria-hidden="true" />
-              Classic<span className="sr-only"> site</span>
-            </button>
-            <button type="button" className="icon-btn" onClick={onToggleTheme} aria-label="Light theme" aria-pressed={light} data-cursor="Invert">
-              <CircleHalf aria-hidden="true" />
-            </button>
             <button
               ref={btn}
               type="button"
@@ -85,7 +75,6 @@ export default function Nav({ theme, onToggleTheme, onClassic }) {
         {LINKS.map(([name, to]) => (
           <NavLink key={to} to={to} end={to === "/"}>{name}</NavLink>
         ))}
-        <button type="button" className="mnav-classic" onClick={onClassic}>Classic site</button>
       </nav>
     </>
   );

@@ -4,70 +4,35 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon-32x32.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Eren Erisgen — Software Engineer and Computer Scientist based in Minnesota. Full-stack developer with experience in Java, React, AWS, and event-driven architecture."
-    />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Eren Erisgen is a software engineer in Minneapolis, Minnesota, working on cloud infrastructure, event-driven architecture and AI-native development workflows." />
 
     <!-- Open Graph / LinkedIn / Slack previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ereneri.dev/" />
-    <meta property="og:title" content="Eren Erisgen — Software Engineer" />
-    <meta
-      property="og:description"
-      content="Software Engineer and Computer Scientist based in Minnesota. Full-stack developer with experience in Java, React, AWS, and event-driven architecture."
-    />
+    <meta property="og:title" content="Eren Erisgen, software engineer" />
+    <meta property="og:description" content="Eren Erisgen is a software engineer in Minneapolis, Minnesota, working on cloud infrastructure, event-driven architecture and AI-native development workflows." />
     <meta property="og:image" content="https://ereneri.dev/profilepicture.jpeg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://ereneri.dev/" />
-    <meta name="twitter:title" content="Eren Erisgen — Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Software Engineer and Computer Scientist based in Minnesota. Full-stack developer with experience in Java, React, AWS, and event-driven architecture."
-    />
+    <meta name="twitter:title" content="Eren Erisgen, software engineer" />
+    <meta name="twitter:description" content="Eren Erisgen is a software engineer in Minneapolis, Minnesota, working on cloud infrastructure, event-driven architecture and AI-native development workflows." />
     <meta name="twitter:image" content="https://ereneri.dev/profilepicture.jpeg" />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Eren Erisgen</title>
-    <!-- Redesign: apply the saved theme before first paint, and start the JetBrains Mono download early -->
-    <script>try{if(localStorage.getItem("ee-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-    <link rel="preload" href="https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
+    <title>Eren Erisgen, software engineer</title>
+    <link rel="canonical" href="https://ereneri.dev/" />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- JetBrains Mono, trimmed to Latin plus the hero name's block glyphs (licence in public/fonts) -->
+    <style>
+      @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("%PUBLIC_URL%/fonts/jetbrains-mono-400.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("%PUBLIC_URL%/fonts/jetbrains-mono-700.woff2") format("woff2"); }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import "./redesign.css";
 import Nav from "./components/Nav";
@@ -8,64 +8,30 @@ import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
-import Signal from "./lib/signalImage";
-import * as veil from "./lib/veil";
-import { TOK, readTokens } from "./lib/env";
-import { startCursor } from "./lib/cursor";
-import { useVersion } from "../version/VersionContext";
-
-const THEME_KEY = "ee-theme";
-const readTheme = () => {
-  try {
-    return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
-  } catch {
-    return "dark";
-  }
-};
-const applyTheme = (t) => {
-  if (t === "light") document.documentElement.dataset.theme = "light";
-  else delete document.documentElement.dataset.theme;
-  readTokens();
-  Signal.all.forEach((s) => s.retheme());
-};
+import { applyMeta, metaFor } from "./lib/meta";
 
 export default function RedesignApp() {
-  const { setVersion } = useVersion();
   const { pathname } = useLocation();
-  const [theme, setTheme] = useState(readTheme);
 
+  const shown = useRef(pathname);
+
+  // After moving to another page: start at the top and put focus on its heading, so screen
+  // readers announce the new page and Tab continues from there.
   useEffect(() => {
+    applyMeta(metaFor(pathname));
+    if (shown.current === pathname) return;
+    shown.current = pathname;
     window.scrollTo(0, 0);
+    const h1 = document.querySelector("#main h1");
+    if (h1) {
+      h1.tabIndex = -1;
+      h1.focus({ preventScroll: true });
+    }
   }, [pathname]);
-
-  useLayoutEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const stop = startCursor();
-    return () => {
-      stop();
-      veil.remove();
-      delete document.documentElement.dataset.theme; // the classic site has its own palette
-    };
-  }, []);
-
-  const toggleTheme = useCallback(async () => {
-    const next = theme === "light" ? "dark" : "light";
-    const nextBg = next === "light" ? TOK.paper : TOK.ink;
-    await veil.cover(nextBg, 280);
-    try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked */ }
-    applyTheme(next);
-    setTheme(next);
-    await veil.uncover(nextBg, 460);
-  }, [theme]);
-
-  const toClassic = useCallback(() => setVersion("classic"), [setVersion]);
 
   return (
     <div className="rd">
-      <Nav theme={theme} onToggleTheme={toggleTheme} onClassic={toClassic} />
+      <Nav />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -75,7 +41,7 @@ export default function RedesignApp() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer onClassic={toClassic} />
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
@@ -24,12 +23,24 @@ import reportWebVitals from './reportWebVitals';
   window.history.replaceState(null, '', newUrl);
 })(window.location);
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+const root = document.getElementById('root');
+const here = window.location.pathname.replace(/\/*$/, '/');
+
+if (window.__PRERENDER__) {
+  // scripts/prerender.mjs is saving this page as HTML
+  Promise.all([import('react-dom/server'), import('./redesign/lib/meta')]).then(([server, { metaFor, paths }]) =>
+    window.__PRERENDER__({ html: server.renderToString(app), meta: metaFor(here), paths })
+  );
+} else if (root.dataset.path === here) {
+  ReactDOM.hydrateRoot(root, app); // the page already has its HTML
+} else {
+  ReactDOM.createRoot(root).render(app);
+}
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))

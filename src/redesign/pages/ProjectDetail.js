@@ -1,18 +1,17 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, DownloadSimple, GithubLogo } from "@phosphor-icons/react";
-import AsciiTitle from "../components/AsciiTitle";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CaretDown, DownloadSimple, GithubLogo } from "@phosphor-icons/react";
+import Img, { ratioOf } from "../components/Img";
+import { Drift } from "../components/Parallax";
+import CoverClip, { useHoverClip } from "../components/CoverClip";
 import Lightbox from "../components/Lightbox";
-import Scramble from "../components/Scramble";
-import SignalImage from "../components/SignalImage";
-import { Btn, Rule, Status, Ticks } from "../components/Bits";
+import { Btn, NewTab, Status } from "../components/Bits";
 import NotFound from "./NotFound";
 import { coverProps, findProject, paragraphs, projects } from "../lib/data";
 import { asset, clean, isDev } from "../lib/env";
 
 const STACK_SHOWN = 6; // long stacks collapse so the dossier never outgrows the title
-const MIN_RATIO = { small: 0.62, medium: 1, large: 1.2, full: 1.6 };
-const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
+const SIZES = { quarter: ["45vw", "272px"], small: ["30vw", "371px"], medium: ["92vw", "568px"], large: ["92vw", "765px"], full: ["92vw", "1160px"] }; // phone, wide
 
 function Dossier({ p }) {
   const [all, setAll] = useState(false);
@@ -25,26 +24,19 @@ function Dossier({ p }) {
     requestAnimationFrame(() => firstExtra.current?.focus());
   };
   return (
-    <aside className="panel dossier" aria-label="Project details">
-      <div className="dossier-head">
-        <SignalImage src={p.image} label={`${p.name} icon`} />
-        <div>
-          <p className="t-meta">Project file</p>
-          <p className="t-mono">{p.id}</p>
-        </div>
-      </div>
+    <aside className="dossier" aria-label="Project details">
       <dl>
         <dt className="t-meta">{isDev(p) ? "Status" : "Updated"}</dt>
         <dd>{isDev(p) ? <Status /> : p.updatedAt}</dd>
         <dt className="t-meta">Stack</dt>
         <dd>
-          <ul className="chips">
+          <ul className="stack">
             {techs.map((t, i) => (
-              <li key={t} className="chip" ref={i === STACK_SHOWN ? firstExtra : undefined} tabIndex={i === STACK_SHOWN ? -1 : undefined}>{t}</li>
+              <li key={t} ref={i === STACK_SHOWN ? firstExtra : undefined} tabIndex={i === STACK_SHOWN ? -1 : undefined}>{t}</li>
             ))}
             {!all && extra > 0 && (
               <li>
-                <button type="button" className="chip chip-more" aria-expanded="false" onClick={expand} data-cursor="Expand">+{extra} more</button>
+                <button type="button" className="stack-more" aria-expanded="false" onClick={expand}>+{extra} more</button>
               </li>
             )}
           </ul>
@@ -54,12 +46,12 @@ function Dossier({ p }) {
             <dt className="t-meta">Links</dt>
             <dd className="actions">
               {p.githubUrl && (
-                <Btn as="a" solid href={p.githubUrl} target="_blank" rel="noopener noreferrer" data-cursor="Visit">
+                <Btn as="a" solid href={p.githubUrl} target="_blank" rel="noopener noreferrer">
                   <GithubLogo aria-hidden="true" />GitHub<NewTab />
                 </Btn>
               )}
               {p.liveUrl && (
-                <Btn as="a" href={p.liveUrl} target="_blank" rel="noopener noreferrer" data-cursor="Visit">
+                <Btn as="a" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                   {new URL(p.liveUrl).host} <ArrowUpRight aria-hidden="true" /><NewTab />
                 </Btn>
               )}
@@ -71,27 +63,42 @@ function Dossier({ p }) {
   );
 }
 
+// Long copy starts closed on its first paragraph.
+function OverviewBody({ text }) {
+  const [open, setOpen] = useState(false);
+  const [first, ...rest] = paragraphs(text);
+  return (
+    <div className="overview-body">
+      <p>{first}</p>
+      {rest.length > 0 && (
+        <>
+          <div id="overview-more" className="overview-more" data-open={open}>
+            <div>{rest.map((t) => <p key={t.slice(0, 32)}>{t}</p>)}</div>
+          </div>
+          <button type="button" className="link overview-toggle" aria-expanded={open} aria-controls="overview-more" onClick={() => setOpen(!open)}>
+            {open ? "Show less" : "Show more"} <CaretDown aria-hidden="true" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Shot({ m, onOpen }) {
   const w = m.width || "medium";
+  const [phone, wide] = SIZES[w] || SIZES.medium;
   if (m.type === "image") {
     return (
       <figure className="shot" data-w={w}>
-        <div className="frame">
-          <Ticks />
-          <SignalImage
-            as="button"
-            type="button"
-            src={m.url}
-            className="media cut"
-            ratio="natural"
-            minRatio={MIN_RATIO[w] || 1}
-            inset={0.94}
-            invert={m.invert}
-            data-cursor="Expand"
-            aria-label={`Open image: ${m.caption || "screenshot"}`}
-            onClick={onOpen}
-          />
-        </div>
+        <button
+          type="button"
+          className={`media${m.invert ? " line-art" : ""}`}
+          style={{ aspectRatio: ratioOf(m.url) }}
+          aria-label={`Open image: ${m.caption || "screenshot"}`}
+          onClick={onOpen}
+        >
+          <Img src={m.url} sizes={`(max-width: 767px) ${phone}, ${wide}`} />
+        </button>
         <figcaption><span className="t-meta">{m.caption}</span></figcaption>
       </figure>
     );
@@ -99,11 +106,8 @@ function Shot({ m, onOpen }) {
   if (m.type === "video") {
     return (
       <figure className="shot" data-w={w}>
-        <div className="frame">
-          <Ticks />
-          <div className="media cut">
-            <video src={asset(m.url)} controls preload="metadata" playsInline />
-          </div>
+        <div className="media">
+          <video src={asset(m.url)} aria-label={m.caption} controls preload="metadata" playsInline />
         </div>
         <figcaption><span className="t-meta">{m.caption}</span><span className="t-meta">Video</span></figcaption>
       </figure>
@@ -111,15 +115,12 @@ function Shot({ m, onOpen }) {
   }
   return (
     <figure className="shot" data-w="full">
-      <div className="frame">
-        <Ticks />
-        <div className="media cut">
-          <iframe src={asset(m.url)} title={m.caption || "PDF document"} loading="lazy" />
-        </div>
+      <div className="media">
+        <iframe src={asset(m.url)} title={m.caption || "PDF document"} loading="lazy" />
       </div>
       <figcaption>
         <span className="t-meta">{m.caption}</span>
-        <a className="link pdf-dl" href={asset(m.url)} target="_blank" rel="noopener noreferrer" data-cursor="Download">
+        <a className="link pdf-dl" href={asset(m.url)} target="_blank" rel="noopener noreferrer">
           Download PDF <DownloadSimple aria-hidden="true" /><NewTab />
         </a>
       </figcaption>
@@ -132,6 +133,7 @@ export default function ProjectDetail() {
   const p = findProject(projectId);
   const [lb, setLb] = useState(null);
   const closeLb = useCallback(() => setLb(null), []);
+  const [hovered, hover] = useHoverClip();
 
   // Kafka's diagrams stay inverted (white on dark) like its cover
   const media = useMemo(
@@ -142,15 +144,19 @@ export default function ProjectDetail() {
 
   if (!p) return <NotFound />;
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const { invert: nextInvert, ...nextCover } = coverProps(next);
   const hasPdf = media.some((m) => m.type === "pdf");
 
   return (
     <>
       <section className="wrap proj-head" aria-labelledby="pt">
-        <Link className="link back" to="/projects"><ArrowLeft className="i-left" aria-hidden="true" /> Back to projects</Link>
+        <Link className="link back" to="/projects"><ArrowLeft aria-hidden="true" /> Back to projects</Link>
         <div className="grid">
           <div className="proj-title">
-            <AsciiTitle as="h1" id="pt" text={p.name} max={26} decode="load" delay={150} />
+            <div className="proj-name">
+              <Img src={p.image} className="proj-icon" sizes="72px" eager />
+              <h1 className="t-title" id="pt">{p.name}</h1>
+            </div>
             <p className="t-lead">{clean(p.description)}</p>
           </div>
           <Dossier p={p} />
@@ -159,23 +165,18 @@ export default function ProjectDetail() {
 
       <section className="section overview" aria-labelledby="ov">
         <div className="wrap grid">
-          <div className="overview-label">
-            <div className="sticky"><h2 className="t-h2" id="ov"><Scramble text="Overview" /></h2></div>
-          </div>
-          <div className="overview-body">
-            {paragraphs(p.fullDescription).map((t) => <p key={t.slice(0, 32)}>{t}</p>)}
-          </div>
+          <h2 className="t-h2" id="ov">Overview</h2>
+          <OverviewBody key={p.id} text={p.fullDescription} />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="md" style={{ paddingTop: 0 }}>
+      <section className="section" aria-labelledby="md">
         <div className="wrap">
           <div className="sec-head">
-            <h2 className="t-h2" id="md"><Scramble text="Media" /></h2>
-            <Rule at="30%" />
-            <span className="t-meta">{media.length} files</span>
+            <h2 className="t-h2" id="md">Media</h2>
+            <span className="t-meta">{media.length} {media.length === 1 ? "item" : "items"}</span>
           </div>
-          {hasPdf && <p className="t-meta" style={{ marginBottom: 24 }}>PDFs may not render on mobile. Use the download links.</p>}
+          {hasPdf && <p className="t-meta pdf-note">PDFs may not render on mobile. Use the download links.</p>}
           {media.length ? (
             <div className="grid gallery">
               {media.map((m) => (
@@ -188,18 +189,16 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      <section className="section" aria-label="Next project" style={{ paddingTop: 0 }}>
+      <section className="section" aria-label="Next project">
         <div className="wrap">
-          <Link to={`/projects/${next.id}`} className="panel next" data-cursor="Next file" data-pad="0">
+          <Link to={`/projects/${next.id}`} className="card next" {...hover}>
             <div className="next-copy">
               <p className="t-meta">Next project</p>
-              <div className="row">
-                <AsciiTitle text={next.name} max={18} style={{ flex: 1 }} />
-                <ArrowRight aria-hidden="true" />
-              </div>
-              <p className="t-body">{clean(next.description)}</p>
+              <div className="card-name"><Img src={next.image} className="card-icon" sizes="64px" /><h2 className="t-h2">{next.name}</h2></div>
+              <p className="t-body clamp">{clean(next.description)}</p>
+              <span className="card-foot">View project <ArrowRight className="go" aria-hidden="true" /></span>
             </div>
-            <SignalImage {...coverProps(next)} className="cut" style={{ "--c": "18px" }} label={`${next.name} preview`} />
+            <Drift className={`card-cover${nextInvert ? " line-art" : ""}`} over={<CoverClip key={next.id} id={next.id} on={hovered} />}><Img {...nextCover} box={16 / 11} sizes="(max-width: 767px) 100vw, 410px" /></Drift>
           </Link>
         </div>
       </section>
